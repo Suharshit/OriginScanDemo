@@ -36,6 +36,9 @@ size_t kv_copy(char *dst, size_t dst_size, const char *src);
  * '#' are ignored. Returns 0 on success, -1 on a malformed line or a full store. */
 int kv_parse_line(kv_store *store, const char *line);
 
+/* Decode \n, \t, \\ and \xHH escapes in a value from src into dst. */
+void kv_unescape(char *dst, const char *src);
+
 /* Look up a key; returns its value or NULL. */
 const char *kv_get(const kv_store *store, const char *key);
 
